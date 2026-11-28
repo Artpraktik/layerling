@@ -29,6 +29,8 @@ export const LANGUAGE_TAG_ALIASES: Readonly<Record<string, Language>> = {
   "zh-hant": "zh-tw",
   "zh-hk": "zh-tw",
   "zh-mo": "zh-tw",
+  // Vividium.eu: slovenský prohlížeč dostane češtinu (slovenský překlad zatím není).
+  sk: "cs",
 };
 
 /** The words of a guide page that are not chapter text, in the language of the page. */
@@ -980,5 +982,5 @@ export function languageFromTag(tag: string | undefined | null): Language | null
   const alias = LANGUAGE_TAG_ALIASES[withRegion];
   if (alias) return alias;
   const primary = subtags[0];
-  return isLanguage(primary) ? primary : null;
+  return isLanguage(primary) ? primary : LANGUAGE_TAG_ALIASES[primary] ?? null;
 }
